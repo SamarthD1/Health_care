@@ -94,7 +94,7 @@ const FrontPage = () => {
     <div className="container">
       <Sidebar />
       <div className="AfterSideBar">
-        <h1 style={{ color: "rgb(184 191 234)" }}>Overview</h1>
+        <h1 style={{ color: "#0f172a" }}>Overview</h1>
         <div className="maindiv">
           {user?.userType !== "patient" ? (
             <>
@@ -156,7 +156,7 @@ const FrontPage = () => {
         {/* ************************************* */}
         {user?.userType === "patient" ? (
           <>
-            <h2 style={{ color: "rgb(184 191 234)", margin: "1.5rem" }}>
+            <h2 style={{ color: "#0f172a", margin: "1.5rem 0 1rem" }}>
               User Info
             </h2>
             <div className="profileContainer">

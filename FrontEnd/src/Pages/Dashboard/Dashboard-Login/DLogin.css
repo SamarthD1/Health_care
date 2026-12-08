@@ -2,114 +2,144 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10rem;
-  height: 100vh;
-  background-color: rgba(255, 243, 243, 0.874);
+  gap: 5rem;
+  min-height: 100dvh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 50%, #f1f5f9 100%);
 }
 
 .leftside {
-  width: 50%;
+  width: 46%;
+  max-width: 560px;
 }
 
 .leftside img {
   width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 16px);
+  filter: drop-shadow(0 16px 32px rgba(15, 76, 129, 0.12));
 }
 
-/* ********************************************************************** */
-
 .rightside {
-  padding: 2rem;
-  align-items: center;
+  padding: 2.5rem;
   text-align: center;
-  width: 35%;
-  border-radius: 10px;
-  background-color: white;
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius-lg, 16px);
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border-subtle, #e2e8f0);
+  box-shadow: var(--shadow-md, 0 10px 25px -5px rgba(15, 23, 42, 0.08));
 }
 
 .Profileimg {
-  margin: auto;
-  width: 26%;
-  margin-top: 2rem;
+  margin: 1.25rem auto 0.5rem;
 }
 
 .Profileimg img {
-  width: 5rem;
-  border-radius: 5rem;
-  /* border: 1px solid red; */
+  width: 4.75rem;
+  height: 4.75rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--color-primary-soft, #e0effe);
+}
+
+.radiogroup {
+  display: flex !important;
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
 .radiobutton {
-  width: 33%;
-  font-size: 1.2rem;
-  font-weight: bold;
+  flex: 1;
+  text-align: center;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  height: 40px !important;
+  line-height: 38px !important;
 }
 
 .rightside > h1 {
-  margin: 2rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primary, #0f4c81);
+}
+
+.rightside form {
+  margin-top: 0.5rem;
 }
 
 .rightside input {
   display: block;
   width: 100%;
-  background-color: rgba(250, 225, 225, 0.874);
-  height: 3rem;
-  font-size: 1.2rem;
-  margin: 10px 0px;
-  border-radius: 5px;
-  border: none;
-  padding: 10px;
+  background-color: var(--color-surface-subtle, #f8fafc);
+  color: var(--color-text, #0f172a);
+  min-height: 46px;
+  font-size: 1rem;
+  margin: 0.4rem 0 1rem;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--color-border, #cbd5e1);
+  padding: 0.65rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.rightside button {
+.rightside input:focus {
+  border-color: var(--color-primary, #0f4c81);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+  outline: none;
+}
+
+.rightside button[type="submit"] {
   width: 100%;
-  height: 2.5rem;
-  border-radius: 2rem;
+  min-height: 46px;
+  border-radius: var(--radius-md, 10px);
   cursor: pointer;
-  font-size: 1.3rem;
-  font-weight: bolder;
-  background-color: rgba(244, 133, 133, 0.874);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-primary, #0f4c81);
   border: none;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.rightside button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--color-primary-hover, #0a365c);
+}
+
+.rightside button[type="submit"]:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 form h3 {
   text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #475569);
+  margin-bottom: 0.15rem;
 }
 
 @media only screen and (max-width: 1024px) {
   .mainLoginPage {
-    gap: 5rem;
+    gap: 2.5rem;
   }
 
   .leftside {
-    width: 45%;
-  }
-  .rightside {
-    width: 40%;
+    width: 44%;
   }
 }
 
 @media only screen and (max-width: 770px) {
   .mainLoginPage {
-    gap: 0rem;
+    gap: 0;
+    padding: 1.25rem;
   }
 
   .leftside {
     display: none;
   }
-  .rightside {
-    width: 60%;
-  }
-}
 
-@media only screen and (max-width: 550px) {
   .rightside {
-    width: 80%;
-  }
-}
-
-@media only screen and (max-width: 400px) {
-  .rightside {
-    width: 95%;
+    padding: 2rem 1.5rem;
   }
 }

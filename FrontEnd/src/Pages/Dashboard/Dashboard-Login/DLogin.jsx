@@ -41,75 +41,39 @@ const DLogin = () => {
     setFormValue({ ...formValue, [e.target.name]: e.target.value });
   };
   const navigate = useNavigate();
+  const handleLoginResponse = (res) => {
+    setLoading(false);
+    if (!res) {
+      return notify("Unable to reach server. Please try again.");
+    }
+    if (res.message === "Successful") {
+      notify("Login Successful");
+      return navigate("/dashboard");
+    }
+    if (res.message === "Wrong credentials") {
+      return notify("Wrong credentials");
+    }
+    return notify("Something went Wrong, Please Try Again");
+  };
+
   const HandleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
     if (formValue.ID !== "" && formValue.password !== "") {
       if (placement === "Patient") {
-        dispatch(patientLogin(formValue)).then((res) => {
-          if (res.message === "Successful") {
-            notify("Login Successful");
-            setLoading(false);
-            return navigate("/dashboard");
-          }
-          if (res.message === "Wrong credentials") {
-            setLoading(false);
-
-            notify("Wrong credentials");
-          }
-          if (res.message === "Error") {
-            setLoading(false);
-
-            notify("Something went Wrong, Please Try Again");
-          }
-        });
+        dispatch(patientLogin(formValue)).then(handleLoginResponse);
       } else if (placement === "Doctor") {
         let data = {
           ...formValue,
           docID: formValue.ID,
         };
-        console.log(data);
-        dispatch(DoctorLogin(data)).then((res) => {
-          if (res.message === "Successful") {
-            notify("Login Successful");
-            setLoading(false);
-
-            return navigate("/dashboard");
-          }
-          if (res.message === "Wrong credentials") {
-            setLoading(false);
-
-            notify("Wrong credentials");
-          }
-          if (res.message === "Error") {
-            setLoading(false);
-
-            notify("Something went Wrong, Please Try Again");
-          }
-        });
+        dispatch(DoctorLogin(data)).then(handleLoginResponse);
       } else if (placement === "Admin") {
         let data = {
           ...formValue,
           adminID: formValue.ID,
         };
-        dispatch(AdminLogin(data)).then((res) => {
-          if (res.message === "Successful") {
-            notify("Login Successful");
-            setLoading(false);
-
-            return navigate("/dashboard");
-          }
-          if (res.message === "Wrong credentials") {
-            setLoading(false);
-
-            notify("Wrong credentials");
-          }
-          if (res.message === "Error") {
-            setLoading(false);
-
-            notify("Something went Wrong, Please Try Again");
-          }
-        });
+        dispatch(AdminLogin(data)).then(handleLoginResponse);
       }
     }
   };
@@ -181,23 +145,36 @@ const DLogin = () => {
           </div>
           <div>
             <form onSubmit={HandleSubmit}>
-              <h3>{placement} ID</h3>
+              <label htmlFor="login-id" style={{ display: "block", textAlign: "left", fontSize: "0.875rem", fontWeight: 600, color: "#475569" }}>
+                {placement} ID
+              </label>
               <input
-                type="number"
+                id="login-id"
+                type="text"
+                inputMode="numeric"
+                autoComplete="username"
                 name="ID"
+                placeholder={`Enter ${placement} ID`}
                 value={formValue.ID}
                 onChange={Handlechange}
                 required
               />
-              <h3>Password</h3>
+              <label htmlFor="login-password" style={{ display: "block", textAlign: "left", fontSize: "0.875rem", fontWeight: 600, color: "#475569" }}>
+                Password
+              </label>
               <input
+                id="login-password"
                 type="password"
+                autoComplete="current-password"
                 name="password"
+                placeholder="Enter password"
                 value={formValue.password}
                 onChange={Handlechange}
                 required
               />
-              <button type="submit">{Loading ? "Loading..." : "Submit"}</button>
+              <button type="submit" disabled={Loading}>
+                {Loading ? "Signing in..." : "Sign In"}
+              </button>
               {/* <p style={{ marginTop: "10px" }}>
                 Forget Password?{" "}
                 <span
