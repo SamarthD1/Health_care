@@ -50,4 +50,8 @@ app.use("/patients", patientRouter);
 app.use("/prescriptions", prescriptionRouter);
 app.use("/reports", reportRouter);
 
-app.listen(port, () => console.log(`Listening at port ${port}`));
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`Listening at port ${port}`));
+}
+
+module.exports = app;
