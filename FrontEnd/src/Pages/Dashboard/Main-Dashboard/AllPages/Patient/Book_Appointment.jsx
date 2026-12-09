@@ -18,58 +18,65 @@ const Book_Appointment = () => {
   } = useSelector((state) => state.auth);
   const [chosenDoctor, setChosenDoctor] = useState(null);
   const InitValue = {
-    patientId: user.id,
+    patientId: user?.id || "",
     docemail: "",
     date: "",
     time: "",
+    problem: "",
+    department: "",
   };
 
+  const doctorsState = useSelector((store) => store.data.doctors);
+  const doctors = Array.isArray(doctorsState?.doctors)
+    ? doctorsState.doctors
+    : Array.isArray(doctorsState)
+    ? doctorsState
+    : [];
+
+  const [BookAppoint, setBookAppoint] = useState(InitValue);
+
   const handleDoctor = (e) => {
-    console.log(e.target.value);
     const doctor =
       e.target.value !== ""
-        ? doctors.find((doctor) => doctor.name === e.target.value)
+        ? doctors.find((doc) => doc.name === e.target.value)
         : null;
-    setChosenDoctor(doctor);
-    setBookAppoint({ ...BookAppoint, docemail: doctor.email });
-    console.log("chosen", chosenDoctor);
+    setChosenDoctor(doctor || null);
+    setBookAppoint((prev) => ({
+      ...prev,
+      docemail: doctor?.email || "",
+    }));
   };
-  console.log("chosen", chosenDoctor);
-  const { doctors } = useSelector((store) => store.data.doctors);
-  console.log(doctors);
-  const [BookAppoint, setBookAppoint] = useState(InitValue);
+
   useEffect(() => {
     dispatch(GetDoctorDetails());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const HandleAppointment = (e) => {
-    console.log(e.target.name, e.target.value);
-    setBookAppoint({ ...BookAppoint, [e.target.name]: e.target.value });
+    setBookAppoint((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const HandleDepartment = (e) => {
-    setBookAppoint({ ...BookAppoint, department: e.target.value });
+    setBookAppoint((prev) => ({
+      ...prev,
+      department: e.target.value,
+      docemail: "",
+    }));
     setChosenDoctor(null);
   };
   const HandleOnSubmitAppointment = (e) => {
-    console.log(BookAppoint);
     e.preventDefault();
     setLoading(true);
-    delete BookAppoint.department;
-    console.log(BookAppoint);
-    dispatch(CreateBooking(BookAppoint)).then((res) => {
-      console.log(res);
-      if (res.message === "Successful") {
-        setLoading(false);
+    const { department, ...payload } = BookAppoint;
+    dispatch(CreateBooking(payload)).then((res) => {
+      setLoading(false);
+      if (res?.message === "Successful") {
         notify("Appointment Booked");
+        setBookAppoint(InitValue);
+        setChosenDoctor(null);
       } else {
-        setLoading(false);
         notify("Something went wrong. Please try again");
       }
-      setBookAppoint(InitValue);
     });
-    setLoading(false);
-    setBookAppoint(InitValue);
   };
 
   return (
@@ -110,7 +117,7 @@ const Book_Appointment = () => {
                 <div className="inputdiv">
                   <select
                     name="doctor"
-                    value={BookAppoint.docname}
+                    value={chosenDoctor?.name || ""}
                     onChange={handleDoctor}
                     required
                   >
@@ -148,7 +155,7 @@ const Book_Appointment = () => {
                     placeholder="Problem"
                     name="problem"
                     onChange={HandleAppointment}
-                    value={BookAppoint.docname}
+                    value={BookAppoint.problem}
                   />
                 </div>
               </div>
@@ -173,7 +180,7 @@ const Book_Appointment = () => {
                   >
                     <option value="">Select Time</option>
                     {chosenDoctor !== null
-                      ? chosenDoctor?.availability.map((time) => (
+                      ? (chosenDoctor?.availability || []).map((time) => (
                           <option key={time} value={time}>
                             {time}
                           </option>
