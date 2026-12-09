@@ -18,7 +18,6 @@ const notify = (text) => toast(text);
 
 const DLogin = () => {
   const [open, setOpen] = useState(false);
-  console.log(open);
 
   const toSignUp = () => {
     return navigate("/signup");

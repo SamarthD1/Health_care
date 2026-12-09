@@ -53,9 +53,10 @@ router.post("/login", async (req, res) => {
       const token = jwt.sign({ foo: "bar" }, process.env.KEY, {
         expiresIn: "24h",
       });
+      const { password: _removed, ...safeDoctor } = doctor[0];
       res.send({
         message: "Successful",
-        user: { ...doctor[0], userType: "doctor" },
+        user: { ...safeDoctor, userType: "doctor" },
         token: token,
       });
     } else {
@@ -126,9 +127,10 @@ router.patch("/:doctorId", async (req, res) => {
     await updatePass(password, id);
     const doctor = await findById(id);
     if (doctor[0].password === password) {
+      const { password: _removed, ...safeDoctor } = doctor[0];
       return res.status(200).send({
         message: "password updated",
-        user: { ...doctor[0], userType: "doctor" },
+        user: { ...safeDoctor, userType: "doctor" },
       });
     } else {
       return res.send({ message: `password not updated` });

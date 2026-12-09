@@ -10,7 +10,6 @@ const SignupDetails = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const creds = location.state;
-  console.log("location", creds);
   const [loading, setLoading] = useState(false);
   const [formValue, setFormValue] = useState({
     name: creds.name,
@@ -31,9 +30,7 @@ const SignupDetails = () => {
   const HandleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    console.log(formValue);
     dispatch(PatientSignup(formValue)).then((res) => {
-      console.log(res);
       if (res.message === "error") {
         setLoading(false);
         return notify("Something went wrong, Please try Again");
@@ -41,7 +38,6 @@ const SignupDetails = () => {
         notify("Your signup is complete. Sending login Credentials...");
         let data = { email: formValue.email, userType: "patient" };
         dispatch(mailCreds(data)).then((res) => {
-          console.log("res", res);
           if (res.message === "successful") {
             notify("Account Detais Sent. Login to continue.");
             setTimeout(() => {

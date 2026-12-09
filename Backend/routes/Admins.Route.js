@@ -60,9 +60,10 @@ router.post("/login", async (req, res) => {
       const token = jwt.sign({ foo: "bar" }, process.env.KEY, {
         expiresIn: "24h",
       });
+      const { password: _removed, ...safeAdmin } = admin[0];
       res.send({
         message: "Successful",
-        user: { ...admin[0], userType: "admin" },
+        user: { ...safeAdmin, userType: "admin" },
         token: token,
       });
     } else {
@@ -81,9 +82,10 @@ router.patch("/:adminId", async (req, res) => {
     await updatePass(password, id);
     const admin = await findCred(id);
     if (admin[0].password === password) {
+      const { password: _removed, ...safeAdmin } = admin[0];
       return res.status(200).send({
         message: "password updated",
-        user: { ...admin[0], userType: "admin" },
+        user: { ...safeAdmin, userType: "admin" },
       });
     } else {
       return res.status(404).send({ message: `password not updated` });
@@ -126,7 +128,6 @@ router.post("/verification", async (req, res) => {
 
 router.post("/mailCreds", async (req, res) => {
   try {
-    console.log(req.body);
     const user = req.body;
     const creds =
       user.userType === "admin"
@@ -134,7 +135,6 @@ router.post("/mailCreds", async (req, res) => {
         : user.userType === "doctor"
         ? await getDoctorCredFromEmail(req.body.email)
         : await getPatientCredFromEmail(req.body.email);
-    console.log("creds", creds);
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: process.env.SMTP_PORT,

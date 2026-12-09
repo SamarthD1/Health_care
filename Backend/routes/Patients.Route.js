@@ -24,7 +24,6 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/signup", async (req, res) => {
-  console.log(req.body);
   try {
     await addPatient(req.body);
     return res.send({
@@ -43,9 +42,10 @@ router.post("/login", async (req, res) => {
       const token = jwt.sign({ foo: "bar" }, process.env.KEY, {
         expiresIn: "24h",
       });
+      const { password: _removed, ...safePatient } = patient[0];
       res.send({
         message: "Successful",
-        user: { ...patient[0], userType: "patient" },
+        user: { ...safePatient, userType: "patient" },
         token: token,
       });
     } else {
@@ -82,9 +82,10 @@ router.patch("/:patientId", async (req, res) => {
     await updatePass(password, id);
     const patient = await findCred(id);
     if (patient[0].password === password) {
+      const { password: _removed, ...safePatient } = patient[0];
       return res.status(200).send({
         message: "password updated",
-        user: { ...patient[0], userType: "patient" },
+        user: { ...safePatient, userType: "patient" },
       });
     } else {
       return res.status(404).send({ message: `password not updated` });

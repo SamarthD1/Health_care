@@ -36,13 +36,9 @@ const DSignup = () => {
   const HandleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    console.log("visible", isVisible);
     if (!isVisible) {
-      console.log(formValue.password, confirmationPassword);
       if (confirmationPassword === formValue.password) {
-        console.log(formValue);
         dispatch(CheckPatientExists({ email: email })).then((res) => {
-          console.log(res);
           if (res.message === "Patient already exists") {
             setLoading(false);
             notify("Patient Already Exists. Redirecting to Login Page");
@@ -51,15 +47,12 @@ const DSignup = () => {
             }, 3000);
           } else {
             notify("Verifying Email...");
-            console.log(formValue.email);
             dispatch(sendVerification({ email: email })).then((res) => {
-              console.log("Res", res);
               if (res.message === "successful") {
                 notify(
                   "Verification code sent on email. Please check your email"
                 );
                 setVerification(res.code);
-                console.log(verification);
                 setVisible(true);
                 setLoading(false);
               } else if (res.message === "error") {
