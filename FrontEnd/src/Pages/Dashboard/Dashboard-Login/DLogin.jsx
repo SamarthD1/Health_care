@@ -119,10 +119,27 @@ const DLogin = () => {
 
       <div className="mainLoginPage">
         <div className="leftside">
-          <img src={banner} alt="banner" />
+          <span className="loginBrandBadge">E-Health Management Hub</span>
+          <h2 className="loginHeroTitle">
+            Modern Healthcare Operations, Unified.
+          </h2>
+          <p className="loginHeroSubtitle">
+            Manage patient appointments, clinical vitals, prescriptions, and
+            verified PDF medical reports in one secure portal.
+          </p>
+          <div className="loginFeatureRow">
+            <span className="loginFeaturePill">Patient &amp; Doctor Portals</span>
+            <span className="loginFeaturePill">Instant Scheduling</span>
+            <span className="loginFeaturePill">PDF Clinical Reports</span>
+          </div>
+          <img src={banner} alt="Healthcare professionals illustration" />
         </div>
-        <div className="rightside">
-          <h1>Login</h1>
+        <div className="rightsideWrapper">
+          <div className="rightside">
+            <h1>Welcome Back</h1>
+            <p className="loginSubheading">
+              Select your role and sign in to continue
+            </p>
           <div>
             <Radio.Group
               value={placement}
@@ -262,6 +279,7 @@ const DLogin = () => {
               </Drawer>
             </form>
           </div>
+        </div>
         </div>
       </div>
     </>

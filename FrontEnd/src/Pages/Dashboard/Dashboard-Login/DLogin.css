@@ -1,23 +1,95 @@
 .mainLoginPage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5rem;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
   min-height: 100dvh;
-  padding: 2rem;
-  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 50%, #f1f5f9 100%);
+  background-color: var(--color-bg, #f4f7fb);
 }
 
 .leftside {
-  width: 46%;
-  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+  background: linear-gradient(145deg, #0b1f33 0%, #0f4c81 55%, #0d9488 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.leftside::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  top: -120px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.loginBrandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.loginHeroTitle {
+  font-size: clamp(1.75rem, 2.5vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  color: #ffffff;
+}
+
+.loginHeroSubtitle {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 460px;
+  margin-bottom: 1.75rem;
+}
+
+.loginFeatureRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.loginFeaturePill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e2e8f0;
 }
 
 .leftside img {
   width: 100%;
+  max-width: 460px;
   height: auto;
-  border-radius: var(--radius-lg, 16px);
-  filter: drop-shadow(0 16px 32px rgba(15, 76, 129, 0.12));
+  border-radius: var(--radius-lg, 18px);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.75rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+}
+
+.rightsideWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 2rem;
 }
 
 .rightside {
@@ -25,10 +97,10 @@
   text-align: center;
   width: 100%;
   max-width: 440px;
-  border-radius: var(--radius-lg, 16px);
+  border-radius: var(--radius-lg, 18px);
   background-color: var(--color-surface, #ffffff);
   border: 1px solid var(--color-border-subtle, #e2e8f0);
-  box-shadow: var(--shadow-md, 0 10px 25px -5px rgba(15, 23, 42, 0.08));
+  box-shadow: var(--shadow-lg, 0 20px 40px -12px rgba(15, 23, 42, 0.14));
 }
 
 .Profileimg {
@@ -36,8 +108,8 @@
 }
 
 .Profileimg img {
-  width: 4.75rem;
-  height: 4.75rem;
+  width: 4.5rem;
+  height: 4.5rem;
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid var(--color-primary-soft, #e0effe);
@@ -46,23 +118,29 @@
 .radiogroup {
   display: flex !important;
   width: 100%;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .radiobutton {
   flex: 1;
   text-align: center;
-  font-size: 0.95rem !important;
+  font-size: 0.92rem !important;
   font-weight: 600 !important;
-  height: 40px !important;
-  line-height: 38px !important;
+  height: 42px !important;
+  line-height: 40px !important;
 }
 
 .rightside > h1 {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.35rem;
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-primary, #0f4c81);
+  color: var(--color-text, #0f172a);
+}
+
+.loginSubheading {
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #475569);
+  margin-bottom: 1.25rem;
 }
 
 .rightside form {
@@ -75,15 +153,16 @@
   background-color: var(--color-surface-subtle, #f8fafc);
   color: var(--color-text, #0f172a);
   min-height: 46px;
-  font-size: 1rem;
+  font-size: 0.98rem;
   margin: 0.4rem 0 1rem;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-sm, 8px);
   border: 1px solid var(--color-border, #cbd5e1);
-  padding: 0.65rem 0.9rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.65rem 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .rightside input:focus {
+  background-color: #ffffff;
   border-color: var(--color-primary, #0f4c81);
   box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
   outline: none;
@@ -91,24 +170,31 @@
 
 .rightside button[type="submit"] {
   width: 100%;
-  min-height: 46px;
-  border-radius: var(--radius-md, 10px);
+  min-height: 48px;
+  border-radius: var(--radius-md, 12px);
   cursor: pointer;
   font-size: 1rem;
   font-weight: 600;
   color: #ffffff;
-  background-color: var(--color-primary, #0f4c81);
+  background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
   border: none;
-  margin-top: 0.75rem;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 0.5rem;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.22);
+  transition: opacity 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
 .rightside button[type="submit"]:hover:not(:disabled) {
-  background-color: var(--color-primary-hover, #0a365c);
+  opacity: 0.95;
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.28);
 }
 
 .rightside button[type="submit"]:active:not(:disabled) {
   transform: translateY(1px);
+}
+
+.rightside button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 form h3 {
@@ -119,24 +205,18 @@ form h3 {
   margin-bottom: 0.15rem;
 }
 
-@media only screen and (max-width: 1024px) {
+@media only screen and (max-width: 960px) {
   .mainLoginPage {
-    gap: 2.5rem;
-  }
-
-  .leftside {
-    width: 44%;
-  }
-}
-
-@media only screen and (max-width: 770px) {
-  .mainLoginPage {
-    gap: 0;
-    padding: 1.25rem;
+    grid-template-columns: 1fr;
   }
 
   .leftside {
     display: none;
+  }
+
+  .rightsideWrapper {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
   }
 
   .rightside {

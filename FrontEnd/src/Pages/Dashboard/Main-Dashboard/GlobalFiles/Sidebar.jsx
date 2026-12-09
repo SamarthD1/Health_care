@@ -5,7 +5,7 @@ import { FaUsers } from "react-icons/fa";
 import { BsBookmarkPlus, BsFillBookmarkCheckFill } from "react-icons/bs";
 import { CgProfile } from "react-icons/cg";
 import { TbReportMedical } from "react-icons/tb";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ImMenu } from "react-icons/im";
 import { FiLogOut } from "react-icons/fi";
 import { RiAdminLine } from "react-icons/ri";
@@ -14,8 +14,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { authLogout } from "../../../../Redux/auth/action";
 
 const Sidebar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const dispatch = useDispatch();
+  const location = useLocation();
 
   const {
     data: { user },
@@ -25,23 +26,26 @@ const Sidebar = () => {
     setIsOpen(!isOpen);
   }
 
+  const getLinkClass = (path) =>
+    location.pathname === path ? "link active" : "link";
+
   return (
     <>
       <div>
-        <div style={{ width: isOpen ? "200px" : "70px" }} className={`sidebar`}>
+        <div style={{ width: isOpen ? "230px" : "74px" }} className={`sidebar`}>
           <div className="top_section">
             <h1 style={{ display: isOpen ? "block" : "none" }} className="logo">
-              HMS
+              E-Health
             </h1>
             <div
-              style={{ marginLeft: isOpen ? "50px" : "0px" }}
+              style={{ marginLeft: isOpen ? "12px" : "0px" }}
               className="bars"
             >
               <ImMenu onClick={toggle} style={{ cursor: "pointer" }} />
             </div>
           </div>
           <div className="bottomSection">
-            <Link className="link" activeclassname="active" to={"/dashboard"}>
+            <Link className={getLinkClass("/dashboard")} to={"/dashboard"}>
               <div className="icon">
                 <MdDashboardCustomize className="mainIcon" />
               </div>
@@ -55,8 +59,7 @@ const Sidebar = () => {
             {user?.userType === "patient" ? (
               <>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/patientprofile")}
                   to={"/patientprofile"}
                 >
                   <div className="icon">
@@ -70,8 +73,7 @@ const Sidebar = () => {
                   </div>
                 </Link>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/bookappointment")}
                   to={"/bookappointment"}
                 >
                   <div className="icon">
@@ -89,8 +91,7 @@ const Sidebar = () => {
             {user?.userType === "admin" ? (
               <>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/addoctor")}
                   to={"/addoctor"}
                 >
                   <div className="icon">
@@ -104,8 +105,7 @@ const Sidebar = () => {
                   </div>
                 </Link>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/addadmin")}
                   to={"/addadmin"}
                 >
                   <div className="icon">
@@ -122,8 +122,7 @@ const Sidebar = () => {
                   </div>
                 </Link>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/addambulance")}
                   to={"/addambulance"}
                 >
                   <div className="icon">
@@ -137,8 +136,7 @@ const Sidebar = () => {
                   </div>
                 </Link>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/adminprofile")}
                   to={"/adminprofile"}
                 >
                   <div className="icon">
@@ -156,8 +154,7 @@ const Sidebar = () => {
             {user?.userType === "doctor" ? (
               <>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/doctorprofile")}
                   to={"/doctorprofile"}
                 >
                   <div className="icon">
@@ -171,8 +168,7 @@ const Sidebar = () => {
                   </div>
                 </Link>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/patientdetails")}
                   to={"/patientdetails"}
                 >
                   <div className="icon">
@@ -191,8 +187,7 @@ const Sidebar = () => {
             {user?.userType !== "admin" ? (
               <>
                 <Link
-                  className="link"
-                  activeclassname="active"
+                  className={getLinkClass("/checkappointment")}
                   to={"/checkappointment"}
                 >
                   <div className="icon">
@@ -205,7 +200,7 @@ const Sidebar = () => {
                     My Appointments
                   </div>
                 </Link>
-                <Link className="link" activeclassname="active" to={"/reports"}>
+                <Link className={getLinkClass("/reports")} to={"/reports"}>
                   <div className="icon">
                     <TbReportMedical className="mainIcon" />
                   </div>
