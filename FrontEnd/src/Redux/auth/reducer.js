@@ -1,12 +1,18 @@
 import * as types from "./types";
 const TOKEN = localStorage.getItem("token");
+let SAVED_USER = null;
+try {
+  SAVED_USER = JSON.parse(localStorage.getItem("user") || "null");
+} catch (e) {
+  SAVED_USER = null;
+}
 const initialState = {
   userLogin: { loading: false, error: false, message: "" },
   userLogout: { message: "" },
   data: {
     isAuthenticated: !!TOKEN,
     token: TOKEN,
-    user: null,
+    user: SAVED_USER,
   },
 };
 export default function authReducer(state = initialState, { type, payload }) {
@@ -22,6 +28,9 @@ export default function authReducer(state = initialState, { type, payload }) {
       types.LOGIN_ADMIN_SUCCESS ||
       types.LOGIN_DOCTOR_SUCCESS:
       localStorage.setItem("token", payload.token);
+      if (payload.user) {
+        localStorage.setItem("user", JSON.stringify(payload.user));
+      }
       return {
         ...state,
         userLogin: { loading: false, error: false, message: payload.message },
@@ -72,6 +81,9 @@ export default function authReducer(state = initialState, { type, payload }) {
       };
     case types.LOGIN_DOCTOR_SUCCESS:
       localStorage.setItem("token", payload.token);
+      if (payload.user) {
+        localStorage.setItem("user", JSON.stringify(payload.user));
+      }
       return {
         ...state,
         userLogin: { loading: false, error: false, message: payload.message },
@@ -93,6 +105,9 @@ export default function authReducer(state = initialState, { type, payload }) {
       };
     case types.LOGIN_ADMIN_SUCCESS:
       localStorage.setItem("token", payload.token);
+      if (payload.user) {
+        localStorage.setItem("user", JSON.stringify(payload.user));
+      }
       return {
         ...state,
         userLogin: { loading: false, error: false, message: payload.message },
@@ -142,6 +157,7 @@ export default function authReducer(state = initialState, { type, payload }) {
       };
     case types.AUTH_LOGOUT:
       localStorage.removeItem("token");
+      localStorage.removeItem("user");
       return {
         ...state,
         userLogin: { loading: false, error: false, message: "" },
