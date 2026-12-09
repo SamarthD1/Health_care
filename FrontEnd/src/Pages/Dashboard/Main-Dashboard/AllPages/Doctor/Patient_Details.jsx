@@ -21,17 +21,17 @@ const Patient_Details = () => {
     {
       key: 1,
       Id: "ERFCE34",
-      Patient_Name: "The Rock",
+      Patient_Name: "Rohan Deshmukh",
       Date: "12-09-2022",
-      Checked_By: "Dr.Rajendra Patel",
+      Checked_By: "Dr. Rajendra Patel",
       Report_Ref: "ERODEII334l",
     },
     {
       key: 2,
-      Id: "ERFCE34",
-      Patient_Name: "The Rock",
+      Id: "ERFCE35",
+      Patient_Name: "Kavita Joshi",
       Date: "12-09-2022",
-      Checked_By: "Dr.Rajendra Patel",
+      Checked_By: "Dr. Rajendra Patel",
       Report_Ref: "ERODEII334l",
     },
   ];
